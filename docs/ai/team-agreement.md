@@ -13,7 +13,7 @@ Levels: **L0** no agent · **L1** agent suggests, human writes · **L2** agent w
 |---|---|---|---|
 | Tests only (`**/*.test.ts`) | L3 | New tests fail without the change and pass with it; `npm test` green. Not L4: no CI runs the tests yet | PR reviewer |
 | API route (`app/api/**`) | L3 | `npm test` and `npm run typecheck` green; each status code (201, 400, 422) is covered by a test | PR reviewer |
-| New DB migration (new file in `db/migrations/`) | L2 | Applies on a fresh DB (`npm run db:reset`, then `npm test`); rollback note in the PR; `check` constraints match the rules in `lib/tasks.ts` | Harness owner |
+| New DB migration (new file in `db/migrations/`) | L2 | `npm test` green (every test applies all migrations to a fresh in-memory DB); rollback note in the PR; `check` constraints match the rules in `lib/tasks.ts` | Harness owner |
 | Editing an applied migration | L0 | Blocked by the `PreToolUse` hook; fix forward with a new numbered migration | — |
 | Harness files (`AGENTS.md`, `.claude/**`, `docs/ai/**`, CODEOWNERS) | L2 | Every line reviewed; behaviour changes come with an A/B note | Harness owner (CODEOWNERS) |
 | Real secrets (`.env`, `.env.local`, `.env.development`, `.env.production`, `.env.test`, `.env.*.local`; `.env.example` stays readable) | L0 | Blocked by `deny` permissions in `.claude/settings.json` (Claude's file tools only, not shell commands) | — |
