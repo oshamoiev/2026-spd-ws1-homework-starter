@@ -16,7 +16,7 @@ Levels: **L0** no agent · **L1** agent suggests, human writes · **L2** agent w
 | New DB migration (new file in `db/migrations/`) | L2 | Applies on a fresh DB (`npm run db:reset`, then `npm test`); rollback note in the PR; `check` constraints match the rules in `lib/tasks.ts` | Harness owner |
 | Editing an applied migration | L0 | Blocked by the `PreToolUse` hook; fix forward with a new numbered migration | — |
 | Harness files (`AGENTS.md`, `.claude/**`, `docs/ai/**`, CODEOWNERS) | L2 | Every line reviewed; behaviour changes come with an A/B note | Harness owner (CODEOWNERS) |
-| Real secrets (`.env`, `.env.*` except `.env.example`) | L0 | Blocked by `deny` permissions in `.claude/settings.json` | — |
+| Real secrets (`.env`, `.env.local`, `.env.development`, `.env.production`, `.env.test`, `.env.*.local`; `.env.example` stays readable) | L0 | Blocked by `deny` permissions in `.claude/settings.json` (Claude's file tools only, not shell commands) | — |
 
 Rule of thumb: a change type goes one level up only when its check is cheap, independent of the agent, and runs every time.
 
