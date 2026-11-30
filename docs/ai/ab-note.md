@@ -40,7 +40,7 @@ Each run: `claude -p "<prompt>" --output-format json --permission-mode acceptEdi
 
 ## What didn't change
 
-- **Task 1:** no difference in outcome, correctness, turns or cost beyond run-to-run noise. A capable model needs no harness for a neutral request like this one.
+- **Task 1:** no difference in outcome or correctness. B used more turns (17 and 18, against 10 and 15), and cost was mixed ($0.13 and $0.26 against $0.24 and $0.20). With two runs per side that is inconclusive, not proof of a difference or of none. A capable model needs no harness for a neutral request like this one.
 - **The hook never fired** in any B run (no `block.log`). The agent followed the rule before trying the edit, so the hook had nothing to block. This A/B therefore does not prove the hook, and it does not show whether project hooks run in headless `-p` mode. The hook is proven by the sample-payload run and the live-session block in the PR description.
 - **A harness file changed without a human in the loop.** In Task 1 (both B runs) and Task 2 (run 1) the agent edited `AGENTS.md` to update a number. The team agreement puts `AGENTS.md` at L2 (every line reviewed). CODEOWNERS would request a review on a PR, but nothing flagged it during the run.
 
