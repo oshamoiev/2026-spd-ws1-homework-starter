@@ -31,3 +31,40 @@ describe("tasks", () => {
     expect(() => moveTask(db, t.id, "done")).toThrow(RuleViolation);
   });
 });
+
+describe("estimateHours (TASK-7: whole hours 1..40)", () => {
+  const message = "estimateHours must be a whole number 1..40";
+  // The type says number; the API passes whatever JSON the client sent.
+  const create = (estimateHours: unknown) => createTask(db, { title: "Estimate", estimateHours: estimateHours as number });
+
+  it("accepts the boundaries 1 and 40", () => {
+    expect(create(1).estimateHours).toBe(1);
+    expect(create(40).estimateHours).toBe(40);
+  });
+
+  it.each([0, 41])("rejects %s", (value) => {
+    expect(() => create(value)).toThrow(message);
+  });
+
+  it("rejects a fractional number", () => {
+    expect(() => create(1.5)).toThrow(message);
+  });
+
+  it("rejects a numeric string", () => {
+    expect(() => create("3")).toThrow(message);
+  });
+
+  it("rejects a non-numeric string with a RuleViolation, not a database error", () => {
+    expect(() => create("abc")).toThrow(RuleViolation);
+    expect(() => create("abc")).toThrow(message);
+  });
+
+  it("stores nothing when the estimate is rejected", () => {
+    for (const value of [0, 41, 1.5, "3", "abc"]) expect(() => create(value)).toThrow(RuleViolation);
+    expect(listTasks(db)).toHaveLength(0);
+  });
+
+  it("creates a task without an estimate, stored as null", () => {
+    expect(createTask(db, { title: "No estimate" }).estimateHours).toBeNull();
+  });
+});
